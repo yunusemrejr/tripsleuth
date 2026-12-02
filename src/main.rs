@@ -196,7 +196,9 @@ fn ignore_matches(pattern: &str, name: &str) -> bool {
 }
 
 fn run() -> Result<i32, String> {
-    let args: Vec<_> = std::env::args().collect();
+    let args: Vec<String> = std::env::args_os()
+        .map(|a| a.to_string_lossy().into_owned())
+        .collect();
     let mut input = None;
     let mut trip = None;
     let mut baseline = None;
