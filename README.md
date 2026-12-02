@@ -2,6 +2,8 @@
 
 After a machine or a whole plant shuts itself down, tripsleuth reads the recorded measurements and shows which ones started to behave oddly first.
 
+In technical terms: a starting point for the root cause analysis of a plant trip (emergency shutdown), from a historian CSV export. It ranks the tags by when they left their normal behaviour, including slow departures minutes before the first-out alarm.
+
 ## The problem, explained simply
 
 When the power goes out in a house, every room goes dark in the same instant, and a dark room cannot tell you which fuse blew. A plant shutdown (engineers call it a trip) is like that. One thing goes wrong, the safety system stops everything, and within seconds hundreds of measurements have moved and dozens of alarms are on the screen. The cause is hidden among its own consequences. People then spend hours, sometimes a night shift, scrolling through trends to find the one signal that left its normal behaviour before all the others. tripsleuth does that search in seconds: it learns what normal looked like for every signal before the event, finds the moment each one departed from it, and lists them in the order they went wrong, with the evidence for each.
