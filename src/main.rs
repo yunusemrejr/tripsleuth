@@ -11,13 +11,14 @@ use plantbench::{
 use std::path::PathBuf;
 
 fn main() {
-    match run() {
-        Ok(code) => std::process::exit(code),
-        Err(e) => {
-            eprintln!("tripsleuth: {e}");
-            std::process::exit(2)
-        }
+    let code = run().unwrap_or_else(|e| {
+        eprintln!("tripsleuth: {e}");
+        2
+    });
+    if std::env::args_os().len() == 1 {
+        launch::pause_if_own_console();
     }
+    std::process::exit(code);
 }
 
 fn duration(s: &str) -> Result<f64, String> {
@@ -203,6 +204,7 @@ fn run() -> Result<i32, String> {
     let mut trip = None;
     let mut baseline = None;
     let mut ignores = Vec::new();
+    let mut includes = Vec::new();
     let mut export = None;
     let mut json = false;
     let mut no_open = false;
@@ -212,7 +214,7 @@ fn run() -> Result<i32, String> {
     while i < args.len() {
         let arg = &args[i];
         if arg == "--help" || arg == "-h" {
-            println!("tripsleuth FILE|demo [--trip TIME] [--baseline DURATION] [--ignore PATTERN] [--top N] [--json] [--export PATH] [--out PATH] [--no-open]\n--ignore: case-insensitive substring, or whole-name wildcard pattern using * and ?");
+            println!("tripsleuth FILE|demo [--trip TIME] [--baseline DURATION] [--include PATTERN] [--ignore PATTERN] [--top N] [--json] [--export PATH] [--out PATH] [--no-open]\n--include and --ignore (repeatable, ignore wins): case-insensitive substring, or whole-name wildcard pattern using * and ?");
             return Ok(0);
         }
         if arg == "--version" {
@@ -230,6 +232,7 @@ fn run() -> Result<i32, String> {
             "--trip",
             "--baseline",
             "--ignore",
+            "--include",
             "--top",
             "--export",
             "--out",
@@ -239,6 +242,7 @@ fn run() -> Result<i32, String> {
             i += 1;
             let value = args
                 .get(i)
+                .filter(|v| !v.starts_with("--") && !v.is_empty())
                 .ok_or_else(|| format!("{arg} requires a value"))?;
             match arg.as_str() {
                 "--trip" => {
@@ -251,6 +255,7 @@ fn run() -> Result<i32, String> {
                     trip = Some(v);
                 }
                 "--baseline" => baseline = Some(duration(value)?),
+                "--include" => includes.push(value.clone()),
                 "--ignore" => ignores.push(value.clone()),
                 "--top" => {
                     top = value
@@ -293,10 +298,18 @@ fn run() -> Result<i32, String> {
     } else {
         PathBuf::from(input)
     };
+    let report_path = out.or_else(|| (!json).then(|| path.with_extension("tripsleuth.html")));
+    let outputs: Vec<_> = report_path
+        .as_deref()
+        .into_iter()
+        .chain(export.as_deref())
+        .collect();
+    plantbench::output::check_paths(&[&path], &outputs)?;
     let mut table = read_series(&path, &SeriesOptions::default()).map_err(|e| e.to_string())?;
-    table
-        .series
-        .retain(|s| !ignores.iter().any(|p| ignore_matches(p, &s.name)));
+    table.series.retain(|s| {
+        (includes.is_empty() || includes.iter().any(|p| ignore_matches(p, &s.name)))
+            && !ignores.iter().any(|p| ignore_matches(p, &s.name))
+    });
     if table.series.is_empty() {
         return Err("no signals remain after filtering".into());
     }
@@ -363,7 +376,29 @@ fn run() -> Result<i32, String> {
         std::fs::write(file, data).map_err(|e| format!("could not write export: {e}"))?;
     }
     if json {
+        let excluded = result
+            .signals
+            .iter()
+            .enumerate()
+            .filter_map(|(index, signal)| {
+                let reason = match signal.status {
+                    2 => "restless in baseline",
+                    3 => "fewer than 200 baseline samples",
+                    4 => "constant baseline and unchanged",
+                    _ => return None,
+                };
+                Some(Json::Obj(vec![
+                    ("name", Json::Str(table.series[index].name.clone())),
+                    ("reason", Json::Str(reason.into())),
+                ]))
+            })
+            .collect();
         let document = Json::Obj(vec![
+            ("unjudged", Json::Arr(excluded)),
+            (
+                "trip_source",
+                Json::Str(if trip.is_some() { "given" } else { "estimated" }.into()),
+            ),
             ("consequences", Json::Int(result.consequences as u64)),
             ("ranked", Json::Arr(rows.iter().map(Row::to_json).collect())),
             ("trip", Json::Str(format_timestamp(table.time[result.trip]))),
@@ -402,7 +437,7 @@ fn run() -> Result<i32, String> {
             println!("{}: {reason}", table.series[j].name);
         }
     }
-    if !json || out.is_some() {
+    if let Some(report_path) = report_path {
         use plantbench::report::Severity;
         let mut report = render::TripReport {
             input_name: path
@@ -525,7 +560,16 @@ fn run() -> Result<i32, String> {
             ),
             ("Finding limit".into(), top.to_string()),
         ];
-        let report_path = out.unwrap_or_else(|| path.with_extension("tripsleuth.html"));
+        if !includes.is_empty() {
+            report
+                .parameters
+                .push(("Include".into(), includes.join(", ")));
+        }
+        if !ignores.is_empty() {
+            report
+                .parameters
+                .push(("Ignore".into(), ignores.join(", ")));
+        }
         render::write(&report, &report_path).map_err(|e| format!("could not write report: {e}"))?;
         if !json && launch::should_open_browser(no_open) {
             if let Err(e) = launch::open_in_browser(&report_path) {

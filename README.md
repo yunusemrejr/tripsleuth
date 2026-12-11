@@ -1,12 +1,42 @@
+![tripsleuth — Trace changes before a shutdown](docs/overview.svg)
+
 # tripsleuth
 
-After a machine or a whole plant shuts itself down, tripsleuth reads the recorded measurements and shows which ones started to behave oddly first.
+Which measurement moved first? Rank early changes in a historian export before a plant trip. Separate drifts, noise changes and frozen readings from the shutdown itself.
 
-In technical terms: a starting point for the root cause analysis of a plant trip (emergency shutdown), from a historian CSV export. It ranks the tags by when they left their normal behaviour, including slow departures minutes before the first-out alarm.
+[Quick start](#quick-start) · [Report](#what-you-get) · [Input and options](#use-it-on-your-own-data) · [Method](#how-it-works) · [Limitations](#what-it-cannot-do) · [Tests](https://github.com/yunusemrejr/tripsleuth/actions/workflows/ci.yml)
 
-## The problem, explained simply
+## Quick start
 
-When the power goes out in a house, every room goes dark in the same instant, and a dark room cannot tell you which fuse blew. A plant shutdown (engineers call it a trip) is like that. One thing goes wrong, the safety system stops everything, and within seconds hundreds of measurements have moved and dozens of alarms are on the screen. The cause is hidden among its own consequences. People then spend hours, sometimes a night shift, scrolling through trends to find the one signal that left its normal behaviour before all the others. tripsleuth does that search in seconds: it learns what normal looked like for every signal before the event, finds the moment each one departed from it, and lists them in the order they went wrong, with the evidence for each.
+**From source · 0.2.0**  Use Rust 1.82+ with C and C++ compilers. Run the demo in a fresh folder. All analysis stays on your machine.
+
+```sh
+cargo install --git https://github.com/yunusemrejr/tripsleuth --locked
+tripsleuth demo --export onsets.csv --no-open
+```
+
+> **Synthetic example**
+>
+> The compressor’s oil pressure leaves its normal band **13 min 55 s before the trip**. Twelve signals move during shutdown. Check the four earlier changes against the alarm log.
+
+The tool returns exit code `1` when it finds something to review. A run error returns `2`.
+
+For one production line, try `tripsleuth recording.csv --include "line1*" --ignore test --trip "2026-01-01 01:40:00"`. Filtering happens before trip estimation, so supply the recorded trip time if you have it. JSON now records the trip source and signals that could not be judged.
+
+<details>
+<summary>Ready-made binaries for Windows, macOS and Linux</summary>
+
+[Download a release](https://github.com/yunusemrejr/tripsleuth/releases/latest) and verify the file against `SHA256SUMS`. The binaries are unsigned. For the full set of options above, use 0.2.0 or later. With 0.1.0, start with `tripsleuth demo`.
+
+| Platform | Builds | Installer |
+| --- | --- | --- |
+| Windows | x64, ARM64 | [PowerShell](install.ps1) |
+| macOS | Intel, Apple Silicon | [Shell](install.sh) |
+| Linux | x64, ARM64, ARMv7 | [Shell](install.sh) |
+
+The installers fetch the latest published release and check its checksum. Set `PLANTBENCH_ARCH` to choose a supported architecture explicitly.
+
+</details>
 
 ## What you get
 
@@ -14,15 +44,10 @@ When the power goes out in a house, every room goes dark in the same instant, an
 
 An HTML report puts the earliest departure and the number of changes at the top. A timeline puts departures in order; individual charts show the measurement, its normal band and the trip. The report also lists signals it could not judge. These are leads to investigate, not a diagnosis.
 
-## Try it in one minute
+<details>
+<summary>Reproduce the standard demo and inspect its results</summary>
 
-| System | How |
-| --- | --- |
-| Windows | Download the `.exe` from the [Releases page](https://github.com/yunusemrejr/tripsleuth/releases/latest) and double-click it. |
-| macOS and Linux | `curl -fsSL https://raw.githubusercontent.com/yunusemrejr/tripsleuth/main/install.sh \| sh` |
-| Windows, from a terminal | `irm https://raw.githubusercontent.com/yunusemrejr/tripsleuth/main/install.ps1 \| iex` |
-
-Then run `tripsleuth demo`, or type `demo` in the program window. It writes a synthetic compressor recording and opens the report. Pressure leaves normal first, followed by bearing temperature; vibration becomes noisy and a flow transmitter freezes. Twelve signals move with the shutdown, one signal is too restless to judge, and a healthy drifting signal should not be flagged.
+Run `tripsleuth demo`, or type `demo` in the program window. It writes a synthetic compressor recording and opens the report. Pressure leaves normal first, followed by bearing temperature; vibration becomes noisy and a flow transmitter freezes. Twelve signals move with the shutdown, one signal is too restless to judge, and a healthy drifting signal should not be flagged.
 
 Pressure leaves normal 13 min 55 s before the trip. Bearing temperature follows 5 min 3 s later, at 8 min 52 s before the trip; vibration changes 6 min before it and the transmitter freezes 3 min before it.
 
@@ -38,7 +63,7 @@ signal_17: restless, cannot be judged
 Report: tripsleuth-demo.tripsleuth.html
 ```
 
-The binaries are not code-signed. Windows SmartScreen may show "More info > Run anyway"; on macOS a browser download may need `xattr -d com.apple.quarantine <file>`.
+</details>
 
 ## Use it on your own data
 
@@ -64,6 +89,7 @@ Leave out `--trip` to estimate the shutdown time. The report is written next to 
 | `--baseline 30m` | Use the first 30 minutes as the normal period. The default uses the first 60% of the samples before the trip. |
 | `--ignore PATTERN` | Exclude matching names; repeat for more patterns. Matching ignores case; plain text matches a substring, while `*` and `?` match a whole name. |
 | `--top N` | Limit the findings with charts; the default is 12. |
+| `--include PATTERN` | Analyse matching signals. Repeat to combine patterns. Exclusions win. |
 | `--json` | Print machine-readable results. |
 | `--export onsets.csv` | Write the ranked onset table as CSV. |
 | `--out report.html` | Choose the report path. |
@@ -118,7 +144,7 @@ The rules and their limits are in [docs/how-it-works.md](docs/how-it-works.md).
 - Tests include a synthetic demo with planted departures and memory-safety checks of the C and C++ code.
 - Not yet tested on real plant data. A planted answer cannot cover every instrument or process; reports of wrong or missed results are welcome as issues, preferably with a small shareable example.
 
-## Other tools that are close
+## Related software
 
 - **First-out annunciators and first-out alarm logic** in control and safety systems tell which trip input fired first, among hard-wired trip inputs at the moment of the trip; they do not find a slow departure minutes earlier.
 - **[ruptures](https://github.com/deepcharles/ruptures)** is a Python library for offline change-point detection, one signal at a time; you write the program around it.
@@ -131,22 +157,14 @@ You need Rust 1.82 or newer and a C and a C++ compiler.
 ```sh
 git clone https://github.com/yunusemrejr/tripsleuth
 cd tripsleuth
-cargo build --release
+cargo build --release --locked
 ```
 
-## The family
+## Continue with Plantbench
 
-- [stepdrift](https://github.com/yunusemrejr/stepdrift): finds the step of a machine cycle that is getting slower.
-- [swingtune](https://github.com/yunusemrejr/swingtune): recommends how much detail a data archive can leave out for each signal.
-- [fit2st](https://github.com/yunusemrejr/fit2st): learns a formula from past data and writes it as controller code.
-- [cyclejitter](https://github.com/yunusemrejr/cyclejitter): checks from a network recording whether devices talk on time.
-- [stopsift](https://github.com/yunusemrejr/stopsift): counts running time, cycles and short stops from one signal.
-- [taggrammar](https://github.com/yunusemrejr/taggrammar): finds misspelt signal names and matches old names to new ones.
-- [trialscout](https://github.com/yunusemrejr/trialscout): suggests the next machine settings to try.
-- [tagtwins](https://github.com/yunusemrejr/tagtwins): finds differently named signals that show the same sensor.
-- [clockmend](https://github.com/yunusemrejr/clockmend): puts two recordings with disagreeing clocks on one clock.
-
-All ten share one small library, [plantbench](https://github.com/yunusemrejr/plantbench): the file reader, the numerics and the report pages.
+- [clockmend](https://github.com/yunusemrejr/clockmend) · Align recordings before comparing timestamps.
+- [tagtwins](https://github.com/yunusemrejr/tagtwins) · Check which signals carry the same values.
+- [All ten tools](https://github.com/yunusemrejr/plantbench#the-tools) · Choose a tool by the data you have.
 
 ## Licence and credits
 

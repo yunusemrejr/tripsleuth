@@ -288,3 +288,42 @@ fn version_and_invalid_option() {
     assert!(text(&version).contains("Yunus Emre Vurgun & Fable 5.2"));
     assert_eq!(run(&dir.0, &["--not-an-option"]).status.code(), Some(2));
 }
+
+#[test]
+fn filter_precedence_and_protect_the_source() {
+    let dir = Scratch::new();
+    let out = run(
+        &dir.0,
+        &[
+            "demo",
+            "--include",
+            "*pressure",
+            "--include",
+            "signal_*",
+            "--ignore",
+            "signal_17",
+            "--trip",
+            "2026-01-01 01:40:00",
+            "--json",
+        ],
+    );
+    assert_eq!(
+        out.status.code(),
+        Some(1),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    assert_eq!(json_values(&text(&out), "signal"), ["lube_oil_pressure"]);
+    assert!(!text(&out).contains("signal_17"));
+    let file = "tripsleuth-demo.csv";
+    let path = dir.0.join(file);
+    let original = fs::read(&path).unwrap();
+    assert_eq!(
+        run(&dir.0, &[file, "--export", file]).status.code(),
+        Some(2)
+    );
+    assert_eq!(original, fs::read(&path).unwrap());
+    fs::write(&path, "edited").unwrap();
+    assert_eq!(run(&dir.0, &["demo"]).status.code(), Some(2));
+    assert_eq!(fs::read(path).unwrap(), b"edited");
+}

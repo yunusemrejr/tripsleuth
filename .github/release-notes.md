@@ -1,3 +1,11 @@
+## Changes in 0.2.0
+
+Scope trip analysis to selected signals and explain exclusions in JSON.
+
+For one production line, try `tripsleuth recording.csv --include "line1*" --ignore test --trip "2026-01-01 01:40:00"`. Filtering happens before trip estimation, so supply the recorded trip time if you have it. JSON now records the trip source and signals that could not be judged.
+
+Reports now include section links and a responsive layout. The installers recognise Apple Silicon under Rosetta and Windows on ARM under emulation.
+
 ## Download
 
 | System | File |

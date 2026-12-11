@@ -1,11 +1,10 @@
 //! Deterministic synthetic compressor recording.
 use plantbench::table::format_timestamp;
-use std::fs::File;
-use std::io::{BufWriter, Write};
+use std::io::Write;
 use std::path::Path;
 
 pub fn write_demo(path: &Path) -> std::io::Result<()> {
-    let mut file = BufWriter::new(File::create(path)?);
+    let mut file = Vec::new();
     write!(
         file,
         "time,lube_oil_pressure,bearing_temperature,vibration,flow_transmitter"
@@ -46,5 +45,5 @@ pub fn write_demo(path: &Path) -> std::io::Result<()> {
         }
         writeln!(file)?;
     }
-    file.flush()
+    plantbench::output::write_sample(path, file)
 }
