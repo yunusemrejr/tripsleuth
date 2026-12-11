@@ -1,23 +1,24 @@
-![tripsleuth — Trace changes before a shutdown](docs/overview.svg)
-
 # tripsleuth
 
 Which measurement moved first? Rank early changes in a historian export before a plant trip. Separate drifts, noise changes and frozen readings from the shutdown itself.
 
-[Quick start](#quick-start) · [Report](#what-you-get) · [Input and options](#use-it-on-your-own-data) · [Method](#how-it-works) · [Limitations](#what-it-cannot-do) · [Tests](https://github.com/yunusemrejr/tripsleuth/actions/workflows/ci.yml)
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/overview-mobile.svg">
+  <img src="docs/overview.svg" alt="Synthetic demo. Oil pressure, bearing temperature, vibration and flow change before shutdown, in that order.">
+</picture>
+
+[**Demo HTML**](https://github.com/yunusemrejr/tripsleuth/raw/refs/heads/main/docs/demo.html) · [Shift summary](docs/shift-summary.txt)
+
+[Quick start](#quick-start) · [Demo findings](#demo-findings) · [Report](#what-you-get) · [Input and options](#use-it-on-your-own-data) · [Method](#how-it-works) · [Limitations](#what-it-cannot-do) · [Tests](https://github.com/yunusemrejr/tripsleuth/actions/workflows/ci.yml)
 
 ## Quick start
 
-**From source · 0.2.0**  Use Rust 1.82+ with C and C++ compilers. Run the demo in a fresh folder. All analysis stays on your machine.
+**From source · 0.3.0**  Use Rust 1.82+ with C and C++ compilers. Run the demo in a fresh folder. All analysis stays on your machine.
 
 ```sh
 cargo install --git https://github.com/yunusemrejr/tripsleuth --locked
 tripsleuth demo --export onsets.csv --no-open
 ```
-
-> **Synthetic example**
->
-> The compressor’s oil pressure leaves its normal band **13 min 55 s before the trip**. Twelve signals move during shutdown. Check the four earlier changes against the alarm log.
 
 The tool returns exit code `1` when it finds something to review. A run error returns `2`.
 
@@ -26,7 +27,7 @@ For one production line, try `tripsleuth recording.csv --include "line1*" --igno
 <details>
 <summary>Ready-made binaries for Windows, macOS and Linux</summary>
 
-[Download a release](https://github.com/yunusemrejr/tripsleuth/releases/latest) and verify the file against `SHA256SUMS`. The binaries are unsigned. For the full set of options above, use 0.2.0 or later. With 0.1.0, start with `tripsleuth demo`.
+[Download a release](https://github.com/yunusemrejr/tripsleuth/releases/latest) and verify the file against `SHA256SUMS`. The binaries are unsigned. Build from source for the 0.3.0 report features if the latest binary is older. With 0.1.0, start with `tripsleuth demo`.
 
 | Platform | Builds | Installer |
 | --- | --- | --- |
@@ -38,11 +39,28 @@ The installers fetch the latest published release and check its checksum. Set `P
 
 </details>
 
+## Demo findings
+
+### What changed before the shutdown?
+
+Read the four early changes in timestamp order. Twelve other signals move with the shutdown itself.
+
+| Before trip | First sign of change |
+| ---: | --- |
+| 13 min 55 s | `lube_oil_pressure` changed level |
+| 8 min 52 s | `bearing_temperature` changed level |
+| 6 min | `vibration` changed noise level |
+| 3 min | `flow_transmitter` froze |
+
+The first two changes are 5 min 3 s apart. Check the alarm log and clock alignment before interpreting their order. Timing alone cannot establish the cause.
+
 ## What you get
 
 ![The tripsleuth report for the demo file](docs/report.png)
 
-An HTML report puts the earliest departure and the number of changes at the top. A timeline puts departures in order; individual charts show the measurement, its normal band and the trip. The report also lists signals it could not judge. These are leads to investigate, not a diagnosis.
+Save **Demo HTML** as a file and open it in a browser. **Report index** jumps to the evidence. Under a line or scatter plot, **Inspect values** shows the extremes and counts missing samples. **Save table as CSV** exports the displayed rows.
+
+Use **Save summary** for a plain-text handover. It includes a blank review checklist. To keep your marks, print with **Review checklist** open.
 
 <details>
 <summary>Reproduce the standard demo and inspect its results</summary>

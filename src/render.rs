@@ -199,7 +199,21 @@ pub(crate) fn build(data: &TripReport) -> Report {
         report = report.meta("SHA-256", &data.sha256_12);
     }
 
-    report = report.verdict(data.verdict_severity, &data.verdict);
+    report = report
+        .verdict(data.verdict_severity, &data.verdict)
+        .check("Verify the shutdown timestamp and clock alignment against the alarm log.");
+    if let Some(lead) = data.findings.first() {
+        report = report.check(&format!(
+            "Check {} against an independent measurement before assigning a cause.",
+            lead.tag
+        ));
+    }
+    if !data.unjudged.is_empty() {
+        report = report.check(&format!(
+            "Review the {} unjudged signals for gaps or an unstable baseline.",
+            data.unjudged.len()
+        ));
+    }
 
     let shown: Vec<&FindingEvidence> = data.findings.iter().take(MAX_FINDINGS).collect();
     for finding in &shown {

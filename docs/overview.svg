@@ -1,18 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 216" width="1040" height="216" role="img" aria-labelledby="title">
-<title id="title">tripsleuth — Trace changes before a shutdown. Illustrative trace.</title>
-<style>
-text{font-family:ui-monospace,'DejaVu Sans Mono',Consolas,monospace}
-@media (prefers-reduced-motion:no-preference){.scan{animation:sweep 5s linear infinite}}
-@keyframes sweep{0%{transform:translateX(0);opacity:0}12%,85%{opacity:.88}100%{transform:translateX(400px);opacity:0}}
-</style>
-<defs><pattern id="grid" width="25" height="23" patternUnits="userSpaceOnUse"><path d="M25 0H0V23" fill="none" stroke="#29404e" stroke-width="1"/></pattern></defs>
-<rect width="1040" height="216" rx="12" fill="#112333"/>
-<g fill="#ff9281"><rect x="34" y="34" width="12" height="12"/><text x="61" y="46" font-size="16" letter-spacing="2">PB 10  /  TRIP INVESTIGATION</text></g>
-<text x="30" y="123" font-size="73" font-weight="bold" letter-spacing="-4" fill="#fafafa">tripsleuth</text>
-<text x="35" y="173" font-size="20" fill="#d6e4e8">Trace changes before a shutdown</text>
-<g transform="translate(602 22)" fill="none" stroke-linejoin="round">
-<rect width="401" height="139" fill="url(#grid)"/>
-<polyline points="0.0,26.0 4.0,27.6 8.0,27.9 12.0,26.5 16.0,24.7 20.0,24.0 24.0,25.1 28.0,27.0 32.0,28.0 36.0,27.3 40.0,25.5 44.0,24.1 48.0,24.4 52.0,26.1 56.0,27.7 60.0,27.8 64.0,26.4 68.0,24.6 72.0,24.0 76.0,25.2 80.0,27.0 84.0,28.0 88.0,27.2 92.0,25.4 96.0,24.1 100.0,24.5 104.0,26.2 108.0,27.7 112.0,27.8 116.0,26.3 120.0,24.5 124.0,24.1 128.0,25.3 132.0,27.1 136.0,30.4 140.0,31.9 144.0,32.5 148.0,33.7 152.0,36.5 156.0,40.7 160.0,44.6 164.0,47.0 168.0,47.8 172.0,48.5 176.0,50.5 180.0,54.1 184.0,58.4 188.0,61.6 192.0,63.1 196.0,63.6 200.0,64.8 204.0,67.8 208.0,71.9 212.0,75.8 216.0,77.7 220.0,76.1 224.0,74.4 228.0,74.1 232.0,75.4 236.0,77.3 240.0,78.0 244.0,77.0 248.0,75.1 252.0,74.0 256.0,74.6 260.0,76.4 264.0,77.9 268.0,77.7 272.0,76.0 276.0,74.4 280.0,74.1 284.0,75.5 288.0,77.3 292.0,78.0 296.0,76.9 300.0,75.1 304.0,74.0 308.0,74.7 312.0,76.5 316.0,77.9 320.0,77.6 324.0,75.9 328.0,74.3 332.0,74.2 336.0,75.6 340.0,77.4 344.0,78.0 348.0,76.8 352.0,75.0 356.0,74.0 360.0,74.8 364.0,76.6 368.0,77.9 372.0,77.6 376.0,75.9 380.0,74.3 384.0,74.2 388.0,75.7 392.0,77.5 396.0,78.0 400.0,76.8" stroke="#ff9281" stroke-width="3" /><polyline points="0.0,69.0 4.0,70.6 8.0,70.9 12.0,69.5 16.0,67.7 20.0,67.0 24.0,68.1 28.0,70.0 32.0,71.0 36.0,70.3 40.0,68.5 44.0,67.1 48.0,67.4 52.0,69.1 56.0,70.7 60.0,70.8 64.0,69.4 68.0,67.6 72.0,67.0 76.0,68.2 80.0,70.0 84.0,71.0 88.0,70.2 92.0,68.4 96.0,67.1 100.0,67.5 104.0,69.2 108.0,70.7 112.0,70.8 116.0,69.3 120.0,67.5 124.0,67.1 128.0,68.3 132.0,70.1 136.0,71.0 140.0,70.1 144.0,68.3 148.0,67.1 152.0,67.5 156.0,69.3 160.0,70.8 164.0,70.8 168.0,69.2 172.0,67.5 176.0,67.1 180.0,68.3 184.0,70.2 188.0,71.0 192.0,70.1 196.0,68.2 200.0,67.0 204.0,67.6 208.0,69.3 212.0,70.8 216.0,70.7 220.0,69.1 224.0,67.4 228.0,67.1 232.0,68.4 236.0,70.3 240.0,71.0 244.0,70.0 248.0,68.1 252.0,69.4 256.0,72.4 260.0,76.6 264.0,80.5 268.0,82.7 272.0,83.4 276.0,84.2 280.0,86.3 284.0,90.1 288.0,94.3 292.0,97.4 296.0,98.7 300.0,99.3 304.0,100.6 308.0,103.7 312.0,107.9 316.0,111.7 320.0,113.8 324.0,114.5 328.0,115.3 332.0,117.2 336.0,118.6 340.0,120.4 344.0,121.0 348.0,119.8 352.0,118.0 356.0,117.0 360.0,117.8 364.0,119.6 368.0,120.9 372.0,120.6 376.0,118.9 380.0,117.3 384.0,117.2 388.0,118.7 392.0,120.5 396.0,121.0 400.0,119.8" stroke="#b0cbd5" stroke-width="3" /><polyline points="341.0,6.0 341.0,130.0" stroke="#ff9281" stroke-width="2" stroke-dasharray="4 6"/>
-<path class="scan" opacity="0" d="M0 0V139" stroke="#fff" stroke-width="1.5"/>
-<text x="400" y="168" text-anchor="end" font-size="15" fill="#ff9281" letter-spacing="2">CSV   /   TSV</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="290" viewBox="0 0 1000 290" role="img" aria-labelledby="title desc">
+<title id="title">tripsleuth · Trip investigation · synthetic demo</title><desc id="desc">Oil pressure, bearing temperature, vibration and flow change before shutdown, in that order.</desc>
+<defs>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#cbdaf0"/></pattern>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#90b1ea" stroke-width="3"/></pattern>
+</defs>
+<path fill="#f4f8ff" stroke="#bfcee2" d="M.5.5H999.5V289.5H.5Z"/>
+<path d="M485 1H999V289H485Z" fill="url(#dots)"/>
+<path fill="none" stroke="#164eb2" stroke-width="3.5" d="M34 38h9l5-13 8 25 6-19 5 7h12"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#142e52">
+<text x="92" y="44" text-anchor="start" font-size="25" font-weight="700" letter-spacing="-0.7" fill="#164eb2">tripsleuth</text>
+<text x="446" y="43" text-anchor="end" font-size="15" font-weight="700" letter-spacing="1.5" fill="#445e7f">PB  /  10</text>
+<path d="M34 66H446" fill="none" stroke="#bfcee2" stroke-width="1" stroke-linejoin="round" />
+<text x="34" y="108" text-anchor="start" font-size="16" font-weight="700" letter-spacing="1.7" fill="#445e7f">TRIP INVESTIGATION</text>
+<text x="31" y="183" text-anchor="start" font-size="65" font-weight="700" letter-spacing="-2.8" fill="#142e52">13 min 55 s</text>
+<text x="35" y="219" text-anchor="start" font-size="22" font-weight="400" letter-spacing="0" fill="#142e52">from oil pressure change to trip</text>
+<text x="35" y="268" text-anchor="start" font-size="13" font-weight="700" letter-spacing="2" fill="#445e7f">SYNTHETIC DEMO</text>
+<text x="517" y="44" text-anchor="start" font-size="16" font-weight="700" letter-spacing="1.1" fill="#142e52">TIME BEFORE SHUTDOWN</text>
+<text x="517" y="93" text-anchor="start" font-size="17" font-weight="600" letter-spacing="0" fill="#142e52">Oil pressure</text>
+<path d="M684.0 87H964" fill="none" stroke="#bfcee2" stroke-width="3" stroke-linejoin="round" />
+<circle cx="684.0" cy="87.0" r="6" fill="#164eb2"/>
+<text x="697" y="78" text-anchor="start" font-size="16" font-weight="700" letter-spacing="0" fill="#164eb2">13:55</text>
+<text x="517" y="139" text-anchor="start" font-size="17" font-weight="600" letter-spacing="0" fill="#142e52">Bearing temperature</text>
+<path d="M785.6 133H964" fill="none" stroke="#bfcee2" stroke-width="3" stroke-linejoin="round" />
+<circle cx="785.6" cy="133.0" r="6" fill="#164eb2"/>
+<text x="772.605" y="124" text-anchor="end" font-size="16" font-weight="700" letter-spacing="0" fill="#164eb2">8:52</text>
+<text x="517" y="185" text-anchor="start" font-size="17" font-weight="600" letter-spacing="0" fill="#142e52">Vibration</text>
+<path d="M843.3 179H964" fill="none" stroke="#bfcee2" stroke-width="3" stroke-linejoin="round" />
+<circle cx="843.3" cy="179.0" r="6" fill="#164eb2"/>
+<text x="830.281" y="170" text-anchor="end" font-size="16" font-weight="700" letter-spacing="0" fill="#164eb2">6:00</text>
+<text x="517" y="231" text-anchor="start" font-size="17" font-weight="600" letter-spacing="0" fill="#142e52">Flow</text>
+<path d="M903.6 225H964" fill="none" stroke="#bfcee2" stroke-width="3" stroke-linejoin="round" />
+<circle cx="903.6" cy="225.0" r="6" fill="#164eb2"/>
+<text x="890.641" y="216" text-anchor="end" font-size="16" font-weight="700" letter-spacing="0" fill="#164eb2">3:00</text>
+<path d="M964 69V239" fill="none" stroke="#ae3323" stroke-width="2" stroke-linejoin="round" />
+<text x="964" y="265" text-anchor="end" font-size="17" font-weight="700" letter-spacing="0" fill="#ae3323">Trip</text>
 </g></svg>

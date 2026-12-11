@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="516" height="476" viewBox="0 0 516 476" role="img" aria-labelledby="title desc">
+<title id="title">tripsleuth · Trip investigation · synthetic demo</title><desc id="desc">Oil pressure, bearing temperature, vibration and flow change before shutdown, in that order.</desc>
+<defs>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#cbdaf0"/></pattern>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#90b1ea" stroke-width="3"/></pattern>
+</defs>
+<path fill="#f4f8ff" stroke="#bfcee2" d="M.5.5H515.5V475.5H.5Z"/>
+<path d="M1 190H515V475H1Z" fill="url(#dots)"/>
+<path fill="none" stroke="#164eb2" stroke-width="3.5" d="M34 38h9l5-13 8 25 6-19 5 7h12"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#142e52">
+<text x="92" y="44" text-anchor="start" font-size="25" font-weight="700" letter-spacing="-0.7" fill="#164eb2">tripsleuth</text>
+<text x="480" y="43" text-anchor="end" font-size="15" font-weight="700" letter-spacing="1.5" fill="#445e7f">DEMO  /  10</text>
+<path d="M34 66H480" fill="none" stroke="#bfcee2" stroke-width="1" stroke-linejoin="round" />
+<text x="31" y="135" text-anchor="start" font-size="61" font-weight="700" letter-spacing="-2.8" fill="#142e52">13 min 55 s</text>
+<text x="35" y="170" text-anchor="start" font-size="22" font-weight="400" letter-spacing="0" fill="#142e52">from oil pressure change to trip</text>
+<g transform="translate(-484 183)">
+<text x="517" y="44" text-anchor="start" font-size="16" font-weight="700" letter-spacing="1.1" fill="#142e52">TIME BEFORE SHUTDOWN</text>
+<text x="517" y="93" text-anchor="start" font-size="17" font-weight="600" letter-spacing="0" fill="#142e52">Oil pressure</text>
+<path d="M684.0 87H964" fill="none" stroke="#bfcee2" stroke-width="3" stroke-linejoin="round" />
+<circle cx="684.0" cy="87.0" r="6" fill="#164eb2"/>
+<text x="697" y="78" text-anchor="start" font-size="16" font-weight="700" letter-spacing="0" fill="#164eb2">13:55</text>
+<text x="517" y="139" text-anchor="start" font-size="17" font-weight="600" letter-spacing="0" fill="#142e52">Bearing temperature</text>
+<path d="M785.6 133H964" fill="none" stroke="#bfcee2" stroke-width="3" stroke-linejoin="round" />
+<circle cx="785.6" cy="133.0" r="6" fill="#164eb2"/>
+<text x="772.605" y="124" text-anchor="end" font-size="16" font-weight="700" letter-spacing="0" fill="#164eb2">8:52</text>
+<text x="517" y="185" text-anchor="start" font-size="17" font-weight="600" letter-spacing="0" fill="#142e52">Vibration</text>
+<path d="M843.3 179H964" fill="none" stroke="#bfcee2" stroke-width="3" stroke-linejoin="round" />
+<circle cx="843.3" cy="179.0" r="6" fill="#164eb2"/>
+<text x="830.281" y="170" text-anchor="end" font-size="16" font-weight="700" letter-spacing="0" fill="#164eb2">6:00</text>
+<text x="517" y="231" text-anchor="start" font-size="17" font-weight="600" letter-spacing="0" fill="#142e52">Flow</text>
+<path d="M903.6 225H964" fill="none" stroke="#bfcee2" stroke-width="3" stroke-linejoin="round" />
+<circle cx="903.6" cy="225.0" r="6" fill="#164eb2"/>
+<text x="890.641" y="216" text-anchor="end" font-size="16" font-weight="700" letter-spacing="0" fill="#164eb2">3:00</text>
+<path d="M964 69V239" fill="none" stroke="#ae3323" stroke-width="2" stroke-linejoin="round" />
+<text x="964" y="265" text-anchor="end" font-size="17" font-weight="700" letter-spacing="0" fill="#ae3323">Trip</text>
+</g></g></svg>

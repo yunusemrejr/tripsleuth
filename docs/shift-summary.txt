@@ -1,0 +1,39 @@
+Trip analysis of tripsleuth-demo.csv
+tripsleuth 0.3.0
+Input: tripsleuth-demo.csv
+Rows: 7200 samples per tag
+
+Warning: lube_oil_pressure went wrong first, 13 min 55 s before the trip; 4 signals left normal before the trip; 12 moved with the shutdown.
+
+Review checklist (blank copy)
+[ ] Verify the shutdown timestamp and clock alignment against the alarm log.
+[ ] Check lube_oil_pressure against an independent measurement before assigning a cause.
+[ ] Review the 1 unjudged signals for gaps or an unstable baseline.
+
+01 / Warning / lube_oil_pressure: level moved, first to leave normal
+  Onset: 2026-01-01 01:26:05
+  Before trip: 13 min 55 s
+  Kind: level moved
+lube_oil_pressure left its normal range 13 min 55 s before the shutdown, earlier than every other signal in this file. Its level moved down from about 100. Start looking here: at what feeds, controls or measures this value. Being first does not prove it is the cause; something that is not recorded in this file may have moved earlier.
+
+02 / Warning / bearing_temperature: level moved, following lube_oil_pressure
+  Onset: 2026-01-01 01:31:08
+  Before trip: 8 min 52 s
+  Kind: level moved
+  Onset gap: 5 min 3 s
+  Correlation: 0.999
+bearing_temperature left its normal range 8 min 52 s before the shutdown. Its level moved up from about 100. It started 5 min 3 s after lube_oil_pressure and then moved together with it (correlation 0.999), so it is more likely a consequence of the same fault than a second fault.
+
+03 / Warning / vibration: noise changed
+  Onset: 2026-01-01 01:34:00
+  Before trip: 6 min
+  Kind: noise changed
+vibration kept its level but became 10.2 times noisier than normal 6 min before the shutdown. A measurement that turns restless often points to something working loose, cavitation or a failing sensor; one that turns unusually quiet often points to a blocked line or a stuck sensor.
+
+04 / Warning / flow_transmitter: froze
+  Onset: 2026-01-01 01:37:00
+  Before trip: 3 min
+  Kind: froze
+flow_transmitter stopped changing 3 min before the shutdown and held 100. A frozen reading usually means the transmitter, its wiring or its communication failed; the process itself may have kept moving unseen.
+
+See the full HTML report for supporting data and limitations.
